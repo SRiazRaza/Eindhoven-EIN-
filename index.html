@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benelux & Rhine Art Weekend Planner — Eindhoven (EIN) Open-Jaw</title>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF8F5',
+            warmborder: '#E7E2D8',
+            charcoal: '#1C1917',
+            ochre: '#B45309',
+            indigoRail: '#3730A3',
+            sage: '#0F766E',
+            crimson: '#BE123C',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Animated dashed rail path for SVG map */
+    @keyframes dashMove {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .rail-path-animated {
+      stroke-dasharray: 6 6;
+      animation: dashMove 1.4s linear infinite;
+    }
+    /* Smooth card highlight animation when clicking map node */
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(180, 83, 9, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0); }
+    }
+    .highlight-pulse {
+      animation: pulseHighlight 1.2s ease-out 2;
+      border-color: #B45309 !important;
+    }
+    /* Custom range slider */
+    input[type="range"] {
+      accent-color: #BE123C;
+    }
+    /* Print styling */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .print-break-inside { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-charcoal text-parchment px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 no-print">
+    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Copied itinerary summary!</span>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-warmborder bg-white/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-ochre">
+          <span>Fri Night → Sun Night</span>
+          <span class="text-warmborder">•</span>
+          <span>Arrive Eindhoven (EIN)</span>
+          <span class="text-warmborder">•</span>
+          <span>Open-Jaw Return</span>
+        </div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal tracking-tight mt-0.5">
+          Benelux &amp; Rhine Art Weekend Planner
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <button id="btn-copy-summary" class="px-3.5 py-2 rounded-xl border border-warmborder bg-parchment hover:bg-amber-50 text-xs sm:text-sm font-medium text-charcoal transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-ochre" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Copy Summary
+        </button>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-charcoal hover:bg-stone-800 text-parchment text-xs sm:text-sm font-medium transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- 1. TOP PATTERN SELECTOR -->
+    <section aria-label="Choose Your Art Weekend Pattern">
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="font-serif text-xl font-semibold text-charcoal">1. Choose Your Curated Pattern</h2>
+        <span class="text-xs text-stone-500 hidden sm:inline">Click a card to recalculate rail times, rest blocks &amp; fly-out airport</span>
+      </div>
+      <div id="pattern-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE CONTROLS BAR + FLIGHT FEASIBILITY -->
+    <section class="bg-white border border-warmborder rounded-2xl p-4 sm:p-5 shadow-sm no-print">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        
+        <!-- Saturday Wake-Up -->
+        <div class="lg:col-span-3">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Saturday Start Time</label>
+          <div id="start-time-btns" class="grid grid-cols-4 gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Travel Pace & Rest Mode -->
+        <div class="lg:col-span-4">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Travel Pace &amp; Rest Mode</label>
+          <div id="pace-btns" class="grid grid-cols-3 gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Sunday Return Flight Time -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="flight-slider" class="text-xs font-semibold uppercase tracking-wider text-stone-500">Sunday Return Flight</label>
+            <span id="flight-time-display" class="font-mono text-sm font-bold text-crimson bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">21:00</span>
+          </div>
+          <input id="flight-slider" type="range" min="18" max="23" step="0.5" value="21" class="w-full cursor-pointer" />
+          <div class="flex justify-between text-[11px] font-mono text-stone-400 mt-0.5">
+            <span>18:00</span><span>19:30</span><span>21:00</span><span>23:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Flight Feasibility Banner -->
+      <div id="flight-feasibility-banner" class="mt-4 pt-4 border-t border-warmborder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 3. AIRPORT ADVISOR + KPI STRIP + INTERACTIVE SVG MAP -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left Column: Airport Advisor & KPIs -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        
+        <!-- Recommended Departure Airport Advisor -->
+        <div class="bg-white border border-warmborder rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-crimson flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              Fly-Out Airport Advisor
+            </span>
+            <span class="text-xs font-mono text-stone-500">Arrive: EIN</span>
+          </div>
+          <div id="airport-advisor-content">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Summary KPI Strip -->
+        <div id="kpi-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Trip Readiness Progress -->
+        <div class="bg-white border border-warmborder rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold mb-2">
+            <span class="text-stone-600 uppercase tracking-wider">Museum Booking Readiness</span>
+            <span id="readiness-text" class="font-mono text-ochre">0 / 0 Planned</span>
+          </div>
+          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+            <div id="readiness-bar" class="h-full bg-ochre transition-all duration-300 rounded-full" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-stone-500 mt-2">Check off museums inside the schedule below as you reserve timed weekend tickets.</p>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Interactive Stylized SVG Route Map -->
+      <div class="lg:col-span-7 bg-white border border-warmborder rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-serif text-lg font-semibold text-charcoal">Interactive Benelux &amp; Rhine Rail Map</h2>
+            <p class="text-xs text-stone-500">Click any highlighted city to jump to its stops &amp; masterpieces</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-medium text-stone-600">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-crimson inline-block"></span> Airport</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-ochre inline-block"></span> Active Stop</span>
+            <span class="flex items-center gap-1"><span class="w-4 border-t-2 border-dashed border-indigoRail inline-block"></span> Rail</span>
+          </div>
+        </div>
+
+        <!-- SVG Map Container -->
+        <div class="relative w-full bg-[#F6F3EC] rounded-xl border border-warmborder overflow-hidden">
+          <svg id="route-map-svg" viewBox="0 0 640 420" class="w-full h-auto block select-none" role="img" aria-label="Stylized map of Netherlands, Belgium, and Western Germany rail routes">
+            <!-- Subtle Grid -->
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EAE4D7" stroke-width="0.7"/>
+              </pattern>
+            </defs>
+            <rect width="640" height="420" fill="url(#grid)" />
+
+            <!-- Stylized Country Polygons -->
+            <!-- North Sea label -->
+            <text x="55" y="95" fill="#A8A29E" font-size="11" font-style="italic" font-family="Playfair Display, serif">North Sea</text>
+
+            <!-- Netherlands -->
+            <path d="M 185 45 L 330 40 L 365 110 L 350 205 L 325 250 L 295 250 L 285 210 L 185 215 L 155 155 Z" fill="#EFECE4" stroke="#D6CFC2" stroke-width="1.5" />
+            <text x="245" y="75" fill="#A8A29E" font-size="11" font-weight="600" letter-spacing="2">NETHERLANDS</text>
+
+            <!-- Belgium -->
+            <path d="M 95 235 L 185 215 L 285 210 L 295 250 L 320 280 L 280 375 L 160 365 L 85 295 Z" fill="#F3EFE7" stroke="#D6CFC2" stroke-width="1.5" />
+            <text x="155" y="348" fill="#A8A29E" font-size="11" font-weight="600" letter-spacing="2">BELGIUM</text>
+
+            <!-- Western Germany -->
+            <path d="M 365 110 L 580 100 L 595 385 L 320 385 L 320 280 L 325 250 L 350 205 Z" fill="#EAE6DC" stroke="#D6CFC2" stroke-width="1.5" />
+            <text x="455" y="145" fill="#A8A29E" font-size="11" font-weight="600" letter-spacing="2">GERMANY</text>
+            <text x="470" y="160" fill="#B5AFA6" font-size="9" font-style="italic">(North Rhine-Westphalia)</text>
+
+            <!-- Dynamic Rail Paths Layer -->
+            <g id="map-paths-layer"></g>
+
+            <!-- Dynamic City Nodes Layer -->
+            <g id="map-nodes-layer"></g>
+          </svg>
+
+          <!-- Interactive Map Tooltip Bar -->
+          <div id="map-tooltip" class="bg-white/95 backdrop-blur border-t border-warmborder px-4 py-2.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="text-stone-600">Select a city on the map to inspect its museum highlights and jump to the schedule.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE DAY-BY-DAY SCHEDULE & REST PLANNER -->
+    <section id="schedule-section" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-charcoal">2. Day-by-Day Schedule &amp; Rest Planner</h2>
+          <p class="text-sm text-stone-500">All clock times recalculate automatically when you adjust start time, pace, or departure airport.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-filters" class="flex flex-wrap gap-1.5 no-print">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Day Tabs (Mobile/Desktop quick jump) -->
+      <div id="day-tabs" class="flex gap-2 border-b border-warmborder pb-2 no-print">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Timeline Container -->
+      <div id="timeline-container" class="space-y-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. MUST-SEE MASTERPIECES GALLERY -->
+    <section class="space-y-4 pt-4 border-t border-warmborder">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-charcoal">3. Must-See Masterpieces in This Pattern</h2>
+          <p class="text-sm text-stone-500">Iconic paintings &amp; artworks you will encounter along your selected route.</p>
+        </div>
+        <span id="masterpieces-count" class="text-xs font-mono font-semibold text-ochre bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200"></span>
+      </div>
+      <div id="masterpieces-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 6. QUICK COMPARISON TABLE ACROSS ALL 3 PATTERNS -->
+    <section class="space-y-4 pt-4 border-t border-warmborder">
+      <h2 class="font-serif text-2xl font-semibold text-charcoal">4. Compare All Three Patterns Side by Side</h2>
+      <div class="bg-white border border-warmborder rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F6F3EC] border-b border-warmborder text-xs uppercase tracking-wider text-stone-600">
+              <tr>
+                <th class="py-3.5 px-4 font-semibold">Pattern</th>
+                <th class="py-3.5 px-4 font-semibold">Countries</th>
+                <th class="py-3.5 px-4 font-semibold">Best Fly-Out Airport</th>
+                <th class="py-3.5 px-4 font-semibold">Signature Masterpieces</th>
+                <th class="py-3.5 px-4 font-semibold text-right no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-table-body" class="divide-y divide-warmborder">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-warmborder mt-12 py-6 text-center text-xs text-stone-500">
+    <p>Benelux &amp; Rhine Art Weekend Planner • Designed for Eindhoven (EIN) Open-Jaw Rail Trips • Always verify live NS, SNCB &amp; DB train times before departure.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: CITIES, PATTERNS, TIMELINES & MASTERPIECES
+    // =========================================================================
+
+    const CITY_COORDS = {
+      amsterdam: { name: 'Amsterdam', x: 245, y: 118, country: 'NL', blurb: 'Rijksmuseum (The Night Watch) & Van Gogh Museum (Sunflowers)' },
+      thehague:  { name: 'The Hague', x: 205, y: 155, country: 'NL', blurb: 'Mauritshuis (Girl with a Pearl Earring, Anatomy Lesson)' },
+      eindhoven: { name: 'Eindhoven (EIN)', x: 292, y: 202, country: 'NL', blurb: 'Arrival Airport Hub • Van Abbemuseum & Down Town Gourmet Market', isArrival: true },
+      maastricht:{ name: 'Maastricht', x: 318, y: 270, country: 'NL', blurb: 'Bonnefantenmuseum, Boekhandel Dominicanen & Vrijthof Square' },
+      antwerp:   { name: 'Antwerp', x: 218, y: 242, country: 'BE', blurb: 'KMSKA (Rubens, Van Dyck, Ensor) & Cathedral of Our Lady' },
+      ghent:     { name: 'Ghent', x: 152, y: 266, country: 'BE', blurb: "Saint Bavo's Cathedral (Jan van Eyck's Ghent Altarpiece) & Graslei" },
+      brussels:  { name: 'Brussels (BRU)', x: 208, y: 295, country: 'BE', blurb: 'Royal Museums of Fine Arts (Bruegel) & Magritte Museum' },
+      dusseldorf:{ name: 'Düsseldorf (DUS)', x: 422, y: 222, country: 'DE', blurb: 'K20 Kunstsammlung (Paul Klee, Matisse, Mondrian, Pollock)' },
+      cologne:   { name: 'Cologne (CGN)', x: 432, y: 275, country: 'DE', blurb: 'Museum Ludwig (Picasso, Warhol) & Wallraf-Richartz-Museum' }
+    };
+
+    const PATTERNS = {
+      1: {
+        id: 1,
+        shortTitle: 'Pattern 1',
+        title: 'The Three-Country Art Loop',
+        subtitle: 'NL + DE + BE • Balanced Modern & Old Masters',
+        countries: ['Netherlands', 'Germany', 'Belgium'],
+        routeCities: ['eindhoven', 'maastricht', 'cologne', 'antwerp', 'brussels'],
+        highlights: 'Picasso, Warhol, Rubens, Bruegel, Magritte',
+        primaryAirport: {
+          code: 'BRU',
+          name: 'Brussels Airport (Zaventem)',
+          cityKey: 'brussels',
+          trainDuration: 17,
+          trainNote: 'Direct IC train every 10–15 min from Brussels-Central (17 min).',
+          whyBest: 'Zero backtracking after Sunday afternoon at the Magritte & Old Masters museums.'
+        },
+        altAirport: {
+          code: 'CRL',
+          name: 'Brussels South Charleroi',
+          cityKey: 'brussels',
+          trainDuration: 55,
+          trainNote: 'Direct Flibco shuttle bus from Brussels-Midi (55 min) for budget airlines.',
+          whyBest: 'Useful if flying Ryanair/Wizz Air; requires leaving Brussels 40 min earlier.'
+        },
+        days: {
+          friday: [
+            {
+              id: 'p1-fri-1', city: 'eindhoven', type: 'airport',
+              title: 'Land at Eindhoven Airport (EIN) & Bus 400/401',
+              fixedStart: 21 * 60, baseDuration: 45,
+              desc: 'Deplane, exit terminal, and board Airport Shuttle Bus 400 or 401 (20 min) direct to Eindhoven Centraal.'
+            },
+            {
+              id: 'p1-fri-2', city: 'eindhoven', type: 'rest',
+              title: 'Late Bite & Overnight Rest near Eindhoven Centraal',
+              baseDuration: 75,
+              desc: 'Drop bags at your station hotel. Grab a relaxed bite at Down Town Gourmet Market or a quiet drink before sleeping early for Saturday.'
+            }
+          ],
+          saturday: [
+            {
+              id: 'p1-sat-1', city: 'eindhoven', type: 'train',
+              title: 'Direct Intercity Train: Eindhoven → Maastricht',
+              baseDuration: 65,
+              desc: 'Smooth NS Intercity south through Limburg. Grab a station coffee for the ride.'
+            },
+            {
+              id: 'p1-sat-2', city: 'maastricht', type: 'museum',
+              title: 'Bonnefantenmuseum & Boekhandel Dominicanen',
+              baseDuration: 90, paceRelaxed: 110, paceMarathon: 75,
+              openingHours: 'Sat 11:00 – 17:00 (Bookstore opens 09:30)',
+              ticketUrgency: 'Walk-in Friendly',
+              tips: 'Start at the 13th-century church bookstore (Boekhandel Dominicanen), then stroll across the Meuse to Aldo Rossi’s iconic Bonnefantenmuseum.',
+              masterpieces: [
+                { title: 'Southern Netherlandish Old Masters', artist: 'Pieter Brueghel the Younger & Circle', era: '16th–17th c. Flemish' },
+                { title: 'Medieval Wood Sculptures Collection', artist: 'Jan van Steffeswert', era: 'Late Gothic' }
+              ]
+            },
+            {
+              id: 'p1-sat-3', city: 'maastricht', type: 'rest',
+              title: 'Vrijthof Square Café & Lunch Rest',
+              baseDuration: 55, paceRelaxed: 80, paceMarathon: 30,
+              desc: 'Seated lunch on Maastricht’s famous Vrijthof square. Try Limburgse vlaai (fruit tart) and recharge your legs before crossing into Germany.'
+            },
+            {
+              id: 'p1-sat-4', city: 'cologne', type: 'train',
+              title: 'Cross-Border Rail: Maastricht → Aachen → Cologne',
+              baseDuration: 100,
+              desc: 'RE18 regional train to Aachen Hbf, then seamless connection to Köln Hbf (arriving right beside Cologne Cathedral).'
+            },
+            {
+              id: 'p1-sat-5', city: 'cologne', type: 'museum',
+              title: 'Museum Ludwig & Cologne Cathedral Exterior',
+              baseDuration: 120, paceRelaxed: 140, paceMarathon: 100,
+              openingHours: 'Sat 10:00 – 18:00',
+              ticketUrgency: 'Recommended Online',
+              tips: 'Located 2 minutes from the train station. Holds Europe’s 3rd largest Picasso collection alongside iconic American Pop Art.',
+              masterpieces: [
+                { title: 'Maybe (1965)', artist: 'Roy Lichtenstein', era: 'Pop Art' },
+                { title: 'Brillo Boxes & Campbell’s Soup', artist: 'Andy Warhol', era: 'Pop Art' },
+                { title: 'Woman with Artichoke & 900+ Works', artist: 'Pablo Picasso', era: 'Cubism / Modern' }
+              ]
+            },
+            {
+              id: 'p1-sat-6', city: 'cologne', type: 'rest',
+              title: 'Rhine Promenade Brauhaus Dinner & Rest',
+              baseDuration: 60, paceRelaxed: 85, paceMarathon: 35,
+              desc: 'Unwind along the Rhine with a traditional Kölsch and hearty dinner at Früh am Dom or Peters Brauhaus.'
+            },
+            {
+              id: 'p1-sat-7', city: 'antwerp', type: 'train',
+              title: 'Evening High-Speed ICE/Eurostar: Cologne → Antwerp/Brussels',
+              baseDuration: 110,
+              desc: 'Fast evening rail leg to Belgium so you wake up steps from Sunday’s Flemish masters. Check into hotel & sleep.'
+            }
+          ],
+          sunday: [
+            {
+              id: 'p1-sun-1', city: 'antwerp', type: 'rest',
+              title: 'Slow Hotel Breakfast & Morning Coffee',
+              fixedStart: 9 * 60, baseDuration: 55, paceRelaxed: 70, paceMarathon: 40,
+              desc: 'Restful Sunday morning start in Antwerp before museums open at 10:00.'
+            },
+            {
+              id: 'p1-sun-2', city: 'antwerp', type: 'museum',
+              title: 'KMSKA (Royal Museum of Fine Arts Antwerp)',
+              minStart: 10 * 60, baseDuration: 110, paceRelaxed: 130, paceMarathon: 90,
+              openingHours: 'Sun 10:00 – 18:00',
+              ticketUrgency: 'Recommended Online',
+              tips: 'Note: The historic Rubenshuis residence is closed for restoration (garden/digital experience open), making KMSKA the premier destination for monumental Rubens canvases.',
+              masterpieces: [
+                { title: 'The Adoration of the Magi', artist: 'Peter Paul Rubens', era: 'Flemish Baroque' },
+                { title: 'The Intrigue', artist: 'James Ensor', era: 'Expressionism' },
+                { title: 'Madonna Surrounded by Seraphim', artist: 'Jean Fouquet', era: 'Early Renaissance' }
+              ]
+            },
+            {
+              id: 'p1-sun-3', city: 'antwerp', type: 'rest',
+              title: 'Antwerp Grote Markt Lunch & Waffles Rest',
+              baseDuration: 55, paceRelaxed: 80, paceMarathon: 30,
+              desc: 'Sit down near the Cathedral of Our Lady and admire the ornate guildhalls while resting your feet.'
+            },
+            {
+              id: 'p1-sun-4', city: 'brussels', type: 'train',
+              title: 'Direct IC Train: Antwerp-Centraal → Brussels-Central',
+              baseDuration: 40,
+              desc: 'Depart from Antwerp’s breathtaking "Railway Cathedral" straight into central Brussels.'
+            },
+            {
+              id: 'p1-sun-5', city: 'brussels', type: 'museum',
+              title: 'Royal Museums of Fine Arts (Old Masters & Magritte)',
+              baseDuration: 120, paceRelaxed: 140, paceMarathon: 95,
+              openingHours: 'Sun 11:00 – 18:00',
+              ticketUrgency: 'Recommended Online',
+              tips: 'Buy a combined Old Masters + Magritte ticket. Both museums connect internally at Mont des Arts.',
+              masterpieces: [
+                { title: 'The Fall of the Rebel Angels', artist: 'Pieter Bruegel the Elder', era: 'Northern Renaissance' },
+                { title: 'The Empire of Light (L’Empire des lumières)', artist: 'René Magritte', era: 'Surrealism' },
+                { title: 'The Death of Marat', artist: 'Jacques-Louis David', era: 'Neoclassicism' }
+              ]
+            },
+            {
+              id: 'p1-sun-6', city: 'brussels', type: 'rest',
+              title: 'Grand Place Coffee, Frites & Final Rest',
+              baseDuration: 40, paceRelaxed: 60, paceMarathon: 25,
+              desc: 'Stroll through the gilded Grand Place and Galeries Royales Saint-Hubert before heading to the airport.'
+            },
+            {
+              id: 'p1-sun-7', city: 'brussels', type: 'airport',
+              title: 'Airport Transfer → Departure Terminal',
+              isAirportLeg: true, baseDuration: 17,
+              desc: 'Direct Airport Express train from Brussels-Central to Brussels Airport (BRU) underground station.'
+            }
+          ]
+        }
+      },
+
+      2: {
+        id: 2,
+        shortTitle: 'Pattern 2',
+        title: 'Golden Age & Flemish Masters',
+        subtitle: 'NL + BE • The Single Most Famous Paintings',
+        countries: ['Netherlands', 'Belgium'],
+        routeCities: ['eindhoven', 'amsterdam', 'thehague', 'brussels', 'ghent'],
+        highlights: 'Rembrandt, Vermeer, Van Gogh, Jan van Eyck',
+        primaryAirport: {
+          code: 'BRU',
+          name: 'Brussels Airport (Zaventem)',
+          cityKey: 'brussels',
+          trainDuration: 55,
+          trainNote: 'Direct IC airport train hourly from Gent-Sint-Pieters straight to BRU (55 min).',
+          whyBest: 'Direct train from Ghent to Brussels Airport without even changing stations.'
+        },
+        altAirport: {
+          code: 'AMS',
+          name: 'Amsterdam Schiphol',
+          cityKey: 'amsterdam',
+          trainDuration: 135,
+          trainNote: 'Requires Eurostar/IC back north from Ghent via Antwerp (~2h 15m).',
+          whyBest: 'Only choose AMS if you reverse the weekend order (Belgium Saturday → Amsterdam Sunday).'
+        },
+        days: {
+          friday: [
+            {
+              id: 'p2-fri-1', city: 'eindhoven', type: 'airport',
+              title: 'Land at Eindhoven Airport (EIN) & Bus 400/401',
+              fixedStart: 21 * 60, baseDuration: 45,
+              desc: 'Airport Shuttle Bus 400/401 (20 min) to Eindhoven Centraal.'
+            },
+            {
+              id: 'p2-fri-2', city: 'eindhoven', type: 'rest',
+              title: 'Evening Rest & Sleep near Eindhoven Centraal',
+              baseDuration: 75,
+              desc: 'Early night so you can catch the direct morning train to Amsterdam Museumplein.'
+            }
+          ],
+          saturday: [
+            {
+              id: 'p2-sat-1', city: 'amsterdam', type: 'train',
+              title: 'Direct Intercity: Eindhoven → Amsterdam Centraal',
+              baseDuration: 80,
+              desc: 'Fast, direct NS Intercity north. Take Tram 2 or 12 (12 min) from Centraal to Museumplein.'
+            },
+            {
+              id: 'p2-sat-2', city: 'amsterdam', type: 'museum',
+              title: 'Rijksmuseum OR Van Gogh Museum (Choose 1 Flagship)',
+              baseDuration: 135, paceRelaxed: 155, paceMarathon: 110,
+              openingHours: 'Sat 09:00 – 17:00 (Van Gogh till 18:00)',
+              ticketUrgency: 'Mandatory Advance Booking',
+              tips: 'Timed online tickets sell out weeks in advance on weekends! Doing just ONE flagship museum prevents art fatigue and keeps The Hague relaxed.',
+              masterpieces: [
+                { title: 'The Night Watch (1642)', artist: 'Rembrandt van Rijn', era: 'Dutch Golden Age' },
+                { title: 'The Milkmaid (c. 1658)', artist: 'Johannes Vermeer', era: 'Dutch Golden Age' },
+                { title: 'Sunflowers & Almond Blossom', artist: 'Vincent van Gogh', era: 'Post-Impressionism' }
+              ]
+            },
+            {
+              id: 'p2-sat-3', city: 'amsterdam', type: 'rest',
+              title: 'Canal-Side Lunch & Rest in Spiegelkwartier',
+              baseDuration: 60, paceRelaxed: 85, paceMarathon: 30,
+              desc: 'Step away from Museumplein crowds for a quiet lunch overlooking the Prinsengracht canal.'
+            },
+            {
+              id: 'p2-sat-4', city: 'thehague', type: 'train',
+              title: 'Direct Train: Amsterdam → Den Haag Centraal',
+              baseDuration: 50,
+              desc: '50-minute train south followed by a scenic 10-minute walk past the Hofvijver pond to the Mauritshuis.'
+            },
+            {
+              id: 'p2-sat-5', city: 'thehague', type: 'museum',
+              title: 'Mauritshuis Royal Picture Gallery',
+              baseDuration: 95, paceRelaxed: 115, paceMarathon: 75,
+              openingHours: 'Sat 10:00 – 18:00',
+              ticketUrgency: 'Mandatory Advance Booking',
+              tips: 'An intimate 17th-century palace—every room is packed with world-famous masterpieces without overwhelming walking distances.',
+              masterpieces: [
+                { title: 'Girl with a Pearl Earring (c. 1665)', artist: 'Johannes Vermeer', era: 'Dutch Golden Age' },
+                { title: 'The Anatomy Lesson of Dr. Nicolaes Tulp', artist: 'Rembrandt van Rijn', era: 'Dutch Golden Age' },
+                { title: 'The Goldfinch (1654)', artist: 'Carel Fabritius', era: 'Dutch Golden Age' }
+              ]
+            },
+            {
+              id: 'p2-sat-6', city: 'thehague', type: 'rest',
+              title: 'Coffee & Dutch Apple Pie Break',
+              baseDuration: 35, paceRelaxed: 55, paceMarathon: 20,
+              desc: 'Relax at Het Plein square right outside the Mauritshuis before your evening train to Belgium.'
+            },
+            {
+              id: 'p2-sat-7', city: 'brussels', type: 'train',
+              title: 'Evening EuroCity Train: The Hague → Brussels',
+              baseDuration: 120,
+              desc: 'Direct cross-border train via Rotterdam & Antwerp. Check into your Brussels hotel for dinner & sleep.'
+            }
+          ],
+          sunday: [
+            {
+              id: 'p2-sun-1', city: 'brussels', type: 'rest',
+              title: 'Leisurely Brussels Breakfast & Grand Place Walk',
+              fixedStart: 9 * 60 + 30, baseDuration: 80, paceRelaxed: 90, paceMarathon: 60,
+              desc: 'Brussels museums open at 11:00 on Sunday—enjoy a slow morning with croissants and a quiet walk through Grand Place.'
+            },
+            {
+              id: 'p2-sun-2', city: 'brussels', type: 'museum',
+              title: 'Old Masters Museum & Magritte Museum',
+              minStart: 11 * 60, baseDuration: 105, paceRelaxed: 120, paceMarathon: 85,
+              openingHours: 'Sun 11:00 – 18:00',
+              ticketUrgency: 'Recommended Online',
+              tips: 'Focus on the Bruegel Room in Old Masters, then take the elevator up to the Magritte galleries.',
+              masterpieces: [
+                { title: 'Landscape with the Fall of Icarus', artist: 'Pieter Bruegel the Elder (after)', era: 'Northern Renaissance' },
+                { title: 'The Son of Man / Surrealist Works', artist: 'René Magritte', era: 'Surrealism' }
+              ]
+            },
+            {
+              id: 'p2-sun-3', city: 'brussels', type: 'rest',
+              title: 'Belgian Bistro Lunch & Rest',
+              baseDuration: 50, paceRelaxed: 70, paceMarathon: 30,
+              desc: 'Refuel near Brussels-Central before catching the quick afternoon train to Ghent.'
+            },
+            {
+              id: 'p2-sun-4', city: 'ghent', type: 'train',
+              title: 'Direct IC Train: Brussels-Central → Gent-Sint-Pieters',
+              baseDuration: 30,
+              desc: 'Frequent 30-minute express train to Ghent, followed by Tram 1 right to the medieval center.'
+            },
+            {
+              id: 'p2-sun-5', city: 'ghent', type: 'museum',
+              title: "Saint Bavo's Cathedral: The Ghent Altarpiece",
+              minStart: 13 * 60, baseDuration: 75, paceRelaxed: 90, paceMarathon: 60,
+              openingHours: 'Sun 13:00 – 17:00 (Last entry 16:00–16:30)',
+              ticketUrgency: 'Mandatory Advance Booking',
+              tips: 'CRITICAL SUNDAY RULE: Tourist entry to Jan van Eyck’s Adoration of the Mystic Lamb does not open until 13:00 on Sundays due to morning Mass. Book the AR visitor center + altarpiece slot online.',
+              masterpieces: [
+                { title: 'Adoration of the Mystic Lamb (Ghent Altarpiece, 1432)', artist: 'Hubert & Jan van Eyck', era: 'Early Netherlandish' }
+              ]
+            },
+            {
+              id: 'p2-sun-6', city: 'ghent', type: 'rest',
+              title: 'Graslei & Korenlei Riverside Coffee Rest',
+              baseDuration: 40, paceRelaxed: 65, paceMarathon: 25,
+              desc: 'Soak in one of Europe’s prettiest medieval canal fronts with a Belgian coffee or craft beer.'
+            },
+            {
+              id: 'p2-sun-7', city: 'brussels', type: 'airport',
+              title: 'Direct Airport Train: Ghent → Departure Terminal',
+              isAirportLeg: true, baseDuration: 55,
+              desc: 'Direct IC train from Gent-Sint-Pieters straight into Brussels Airport (BRU) terminal.'
+            }
+          ]
+        }
+      },
+
+      3: {
+        id: 3,
+        shortTitle: 'Pattern 3',
+        title: 'The Rhine & Ardennes Art Corridor',
+        subtitle: 'NL + BE + DE • Fly Out of Western Germany',
+        countries: ['Netherlands', 'Belgium', 'Germany'],
+        routeCities: ['eindhoven', 'antwerp', 'brussels', 'cologne', 'dusseldorf'],
+        highlights: 'Rubens, Magritte, Picasso, Paul Klee, Matisse',
+        primaryAirport: {
+          code: 'DUS',
+          name: 'Düsseldorf Airport',
+          cityKey: 'dusseldorf',
+          trainDuration: 10,
+          trainNote: 'S-Bahn S11 runs every 20 min from Düsseldorf Hbf straight to Terminal (10 min).',
+          whyBest: 'Fastest airport rail transfer of all 3 patterns—ideal after K20 modern art museum.'
+        },
+        altAirport: {
+          code: 'CGN',
+          name: 'Cologne/Bonn Airport',
+          cityKey: 'cologne',
+          trainDuration: 15,
+          trainNote: 'Direct S19 / RE6 train from Cologne Hbf to CGN Airport (15 min).',
+          whyBest: 'Skip Düsseldorf on Sunday afternoon to enjoy a slower, extended day in Cologne.'
+        },
+        days: {
+          friday: [
+            {
+              id: 'p3-fri-1', city: 'eindhoven', type: 'airport',
+              title: 'Land at Eindhoven Airport (EIN) & Bus 400/401',
+              fixedStart: 21 * 60, baseDuration: 45,
+              desc: 'Airport Shuttle Bus 400/401 (20 min) to Eindhoven Centraal.'
+            },
+            {
+              id: 'p3-fri-2', city: 'eindhoven', type: 'rest',
+              title: 'Dinner & Overnight Rest near Eindhoven Centraal',
+              baseDuration: 75,
+              desc: 'Unwind near the station and rest up for Saturday’s Flemish Baroque highlights.'
+            }
+          ],
+          saturday: [
+            {
+              id: 'p3-sat-1', city: 'antwerp', type: 'train',
+              title: 'Rail via Breda: Eindhoven → Antwerp-Centraal',
+              baseDuration: 90,
+              desc: 'NS Intercity to Breda, then EuroCity Direct to Antwerp-Centraal.'
+            },
+            {
+              id: 'p3-sat-2', city: 'antwerp', type: 'museum',
+              title: 'KMSKA & Cathedral of Our Lady (Rubens in situ)',
+              baseDuration: 120, paceRelaxed: 140, paceMarathon: 100,
+              openingHours: 'Sat 10:00 – 18:00',
+              ticketUrgency: 'Recommended Online',
+              tips: 'See Rubens’s monumental altarpieces inside the Gothic Cathedral where they were painted, plus the newly renovated KMSKA.',
+              masterpieces: [
+                { title: 'The Elevation & Descent from the Cross', artist: 'Peter Paul Rubens', era: 'Flemish Baroque' },
+                { title: 'The Intrigue & Oyster Eater', artist: 'James Ensor', era: 'Modern / Expressionism' }
+              ]
+            },
+            {
+              id: 'p3-sat-3', city: 'antwerp', type: 'rest',
+              title: 'Antwerp Old Town Lunch & Rest',
+              baseDuration: 55, paceRelaxed: 80, paceMarathon: 30,
+              desc: 'Relaxed Belgian lunch near Groenplaats before hopping south to Brussels.'
+            },
+            {
+              id: 'p3-sat-4', city: 'brussels', type: 'train',
+              title: 'Direct IC Train: Antwerp → Brussels-Central',
+              baseDuration: 40,
+              desc: 'Frequent 40-minute train into the heart of Brussels.'
+            },
+            {
+              id: 'p3-sat-5', city: 'brussels', type: 'museum',
+              title: 'Magritte Museum, Old Masters & Grand Place',
+              baseDuration: 120, paceRelaxed: 140, paceMarathon: 95,
+              openingHours: 'Sat 11:00 – 18:00',
+              ticketUrgency: 'Recommended Online',
+              tips: 'Explore the world’s largest René Magritte collection and Pieter Bruegel’s masterpieces at Mont des Arts.',
+              masterpieces: [
+                { title: 'The Empire of Light', artist: 'René Magritte', era: 'Surrealism' },
+                { title: 'The Fall of the Rebel Angels', artist: 'Pieter Bruegel the Elder', era: 'Northern Renaissance' }
+              ]
+            },
+            {
+              id: 'p3-sat-6', city: 'brussels', type: 'rest',
+              title: 'Brussels Dinner & Rest near Midi/Central',
+              baseDuration: 55, paceRelaxed: 75, paceMarathon: 35,
+              desc: 'Enjoy moules-frites or a light dinner before boarding the evening high-speed train to Germany.'
+            },
+            {
+              id: 'p3-sat-7', city: 'cologne', type: 'train',
+              title: 'High-Speed ICE/Eurostar: Brussels-Midi → Cologne',
+              baseDuration: 110,
+              desc: 'Direct high-speed rail across the Ardennes into Cologne. Check into your hotel & sleep.'
+            }
+          ],
+          sunday: [
+            {
+              id: 'p3-sun-1', city: 'cologne', type: 'rest',
+              title: 'German Bakery Breakfast & Cathedral View',
+              fixedStart: 9 * 60, baseDuration: 55, paceRelaxed: 70, paceMarathon: 40,
+              desc: 'Fresh pretzels, coffee, and a calm morning walk around Cologne Cathedral before museums open at 10:00.'
+            },
+            {
+              id: 'p3-sun-2', city: 'cologne', type: 'museum',
+              title: 'Museum Ludwig & Wallraf-Richartz-Museum',
+              minStart: 10 * 60, baseDuration: 130, paceRelaxed: 150, paceMarathon: 105,
+              openingHours: 'Sun 10:00 – 18:00',
+              ticketUrgency: 'Recommended Online',
+              tips: 'Two powerhouse museums 5 minutes apart: Picasso & Pop Art at Ludwig, plus Rembrandt, Van Gogh & medieval Cologne School at Wallraf-Richartz.',
+              masterpieces: [
+                { title: 'Self-Portrait as Zeuxis (c. 1662)', artist: 'Rembrandt van Rijn', era: 'Dutch Golden Age' },
+                { title: 'Picasso & Pop Art Collection', artist: 'Pablo Picasso & Andy Warhol', era: '20th-Century Modern' }
+              ]
+            },
+            {
+              id: 'p3-sun-3', city: 'cologne', type: 'rest',
+              title: 'Rhine Brauhaus Lunch & Rest',
+              baseDuration: 60, paceRelaxed: 85, paceMarathon: 35,
+              desc: 'Long seated lunch overlooking the Rhine riverfront.'
+            },
+            {
+              id: 'p3-sun-4', city: 'dusseldorf', type: 'train', skipIfAltAirport: true,
+              title: 'Regional Express: Cologne → Düsseldorf Hbf',
+              baseDuration: 25,
+              desc: 'Frequent 25-minute train north along the Rhine.'
+            },
+            {
+              id: 'p3-sun-5', city: 'dusseldorf', type: 'museum', skipIfAltAirport: true,
+              title: 'K20 (Kunstsammlung Nordrhein-Westfalen)',
+              baseDuration: 95, paceRelaxed: 115, paceMarathon: 80,
+              openingHours: 'Sun 11:00 – 18:00',
+              ticketUrgency: 'Walk-in Friendly',
+              tips: 'Sleek black-granite museum housing 20th-century icons—Paul Klee, Matisse, Mondrian, and Jackson Pollock.',
+              masterpieces: [
+                { title: '100+ Works by Paul Klee', artist: 'Paul Klee', era: 'Bauhaus / Modern' },
+                { title: 'Number 32 (1950)', artist: 'Jackson Pollock', era: 'Abstract Expressionism' },
+                { title: 'Cut-Outs & Fauvist Works', artist: 'Henri Matisse', era: 'Modernism' }
+              ]
+            },
+            {
+              id: 'p3-sun-6', city: 'dusseldorf', type: 'rest', skipIfAltAirport: true,
+              title: 'Düsseldorf Altstadt Coffee & Final Rest',
+              baseDuration: 35, paceRelaxed: 55, paceMarathon: 20,
+              desc: 'Short walk from K20 for a final espresso or Altbier before the 10-minute airport train.'
+            },
+            {
+              id: 'p3-sun-alt-rest', city: 'cologne', type: 'rest', onlyIfAltAirport: true,
+              title: 'Extended Rhine Walk & Belgian Quarter Café (CGN Mode)',
+              baseDuration: 90, paceRelaxed: 110, paceMarathon: 60,
+              desc: 'Since you chose Cologne/Bonn (CGN), skip Düsseldorf and enjoy a relaxed afternoon strolling Cologne’s Belgian Quarter or Hohenzollern Bridge.'
+            },
+            {
+              id: 'p3-sun-7', city: 'dusseldorf', type: 'airport',
+              title: 'Direct Airport S-Bahn → Departure Terminal',
+              isAirportLeg: true, baseDuration: 10,
+              desc: 'Fast S-Bahn directly into the airport terminal.'
+            }
+          ]
+        }
+      }
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+
+    const state = {
+      patternId: 1,
+      satStartMinutes: 8 * 60 + 30, // 08:30 default
+      pace: 'balanced',             // 'balanced' | 'relaxed' | 'marathon'
+      flightMinutes: 21 * 60,       // 21:00 default
+      useAltAirport: false,
+      categoryFilter: 'all',        // 'all' | 'museum' | 'rest' | 'train'
+      activeDayTab: 'all',          // 'all' | 'friday' | 'saturday' | 'sunday'
+      expandedMuseums: new Set(['p1-sat-5', 'p2-sat-2', 'p2-sun-5', 'p3-sat-2']),
+      bookedMuseums: new Set(),
+      selectedMapCity: null
+    };
+
+    // =========================================================================
+    // TIME & SCHEDULE CALCULATION ENGINE
+    // =========================================================================
+
+    function formatClock(totalMins) {
+      const normalized = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      const h = Math.floor(normalized / 60);
+      const m = normalized % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m}m`;
+      if (m === 0) return `${h}h`;
+      return `${h}h ${m}m`;
+    }
+
+    function getItemDuration(item, pattern) {
+      if (item.isAirportLeg) {
+        const airport = state.useAltAirport ? pattern.altAirport : pattern.primaryAirport;
+        return airport.trainDuration;
+      }
+      if (state.pace === 'relaxed' && item.paceRelaxed) return item.paceRelaxed;
+      if (state.pace === 'marathon' && item.paceMarathon) return item.paceMarathon;
+      return item.baseDuration;
+    }
+
+    function computeSchedule(pattern) {
+      const computed = { friday: [], saturday: [], sunday: [] };
+      let totalMuseumMins = 0;
+      let totalTrainMins = 0;
+      let totalRestMins = 0;
+      let mandatoryBookings = 0;
+      let totalMuseums = 0;
+      let bookedCount = 0;
+      let airportArrivalMins = 0;
+
+      const activeAirport = state.useAltAirport ? pattern.altAirport : pattern.primaryAirport;
+
+      ['friday', 'saturday', 'sunday'].forEach(dayKey => {
+        let cursor = dayKey === 'saturday' ? state.satStartMinutes : (dayKey === 'friday' ? 21 * 60 : 9 * 60);
+
+        pattern.days[dayKey].forEach(rawItem => {
+          // Handle Pattern 3 CGN alternative airport toggle
+          if (rawItem.skipIfAltAirport && state.useAltAirport) return;
+          if (rawItem.onlyIfAltAirport && !state.useAltAirport) return;
+
+          let start = rawItem.fixedStart !== undefined ? rawItem.fixedStart : cursor;
+          if (rawItem.minStart !== undefined && start < rawItem.minStart) {
+            start = rawItem.minStart;
+          }
+          const duration = getItemDuration(rawItem, pattern);
+          const end = start + duration;
+          cursor = end;
+
+          const item = {
+            ...rawItem,
+            start,
+            end,
+            duration,
+            city: rawItem.isAirportLeg ? activeAirport.cityKey : rawItem.city,
+            title: rawItem.isAirportLeg ? `Airport Transfer → ${activeAirport.name} (${activeAirport.code})` : rawItem.title,
+            desc: rawItem.isAirportLeg ? activeAirport.trainNote : rawItem.desc
+          };
+
+          computed[dayKey].push(item);
+
+          if (item.type === 'museum') {
+            totalMuseumMins += duration;
+            totalMuseums++;
+            if (item.ticketUrgency === 'Mandatory Advance Booking') mandatoryBookings++;
+            if (state.bookedMuseums.has(item.id)) bookedCount++;
+          } else if (item.type === 'train') {
+            totalTrainMins += duration;
+          } else if (item.type === 'rest') {
+            totalRestMins += duration;
+          } else if (item.type === 'airport' && dayKey === 'sunday') {
+            totalTrainMins += duration;
+            airportArrivalMins = end;
+          }
+        });
+      });
+
+      return {
+        days: computed,
+        metrics: {
+          totalMuseumMins,
+          totalTrainMins,
+          totalRestMins,
+          mandatoryBookings,
+          totalMuseums,
+          bookedCount,
+          airportArrivalMins,
+          activeAirport
+        }
+      };
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+
+    function renderPatternCards() {
+      const container = document.getElementById('pattern-cards');
+      container.innerHTML = Object.values(PATTERNS).map(p => {
+        const active = p.id === state.patternId;
+        return `
+          <button onclick="selectPattern(${p.id})" class="text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+            active
+              ? 'bg-white border-ochre ring-2 ring-ochre/20 shadow-md'
+              : 'bg-white/70 border-warmborder hover:border-stone-400 hover:bg-white'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                  active ? 'bg-ochre text-white' : 'bg-stone-100 text-stone-600'
+                }">${p.shortTitle}</span>
+                <span class="text-xs font-mono font-semibold text-crimson bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                  Fly Out: ${p.primaryAirport.code}${p.id === 3 ? ' / CGN' : ''}
+                </span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-charcoal leading-snug">${p.title}</h3>
+              <p class="text-xs text-stone-500 mt-1">${p.subtitle}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-warmborder">
+              <p class="text-xs text-stone-700"><span class="font-semibold text-ochre">Key Artists:</span> ${p.highlights}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderControls(scheduleData) {
+      // Saturday Start Time Buttons
+      const startTimes = [
+        { label: '08:00', mins: 480 },
+        { label: '08:30', mins: 510 },
+        { label: '09:00', mins: 540 },
+        { label: '09:30', mins: 570 }
+      ];
+      document.getElementById('start-time-btns').innerHTML = startTimes.map(t => `
+        <button onclick="setStartTime(${t.mins})" class="py-2 rounded-xl font-mono text-xs font-semibold border transition cursor-pointer ${
+          state.satStartMinutes === t.mins
+            ? 'bg-charcoal text-parchment border-charcoal'
+            : 'bg-parchment text-stone-700 border-warmborder hover:border-stone-400'
+        }">${t.label}</button>
+      `).join('');
+
+      // Pace Buttons
+      const paces = [
+        { id: 'balanced', label: 'Balanced', sub: 'Standard rest' },
+        { id: 'relaxed', label: 'Relaxed', sub: '+25m cafés' },
+        { id: 'marathon', label: 'Marathon', sub: '30m lunches' }
+      ];
+      document.getElementById('pace-btns').innerHTML = paces.map(p => `
+        <button onclick="setPace('${p.id}')" class="py-1.5 px-2 rounded-xl border text-center transition cursor-pointer ${
+          state.pace === p.id
+            ? 'bg-sage text-white border-sage'
+            : 'bg-parchment text-stone-700 border-warmborder hover:border-stone-400'
+        }">
+          <div class="text-xs font-semibold">${p.label}</div>
+          <div class="text-[10px] ${state.pace === p.id ? 'text-teal-100' : 'text-stone-500'}">${p.sub}</div>
+        </button>
+      `).join('');
+
+      // Flight Time Display
+      document.getElementById('flight-time-display').textContent = formatClock(state.flightMinutes);
+
+      // Flight Feasibility Banner
+      const { airportArrivalMins, activeAirport } = scheduleData.metrics;
+      const bufferMins = state.flightMinutes - airportArrivalMins;
+      let statusClass, statusBadge, statusText;
+
+      if (bufferMins >= 120) {
+        statusClass = 'bg-teal-50 border-teal-200 text-teal-900';
+        statusBadge = 'bg-sage text-white';
+        statusText = `Comfortable Buffer (${formatDuration(bufferMins)} before flight)`;
+      } else if (bufferMins >= 90) {
+        statusClass = 'bg-amber-50 border-amber-200 text-amber-900';
+        statusBadge = 'bg-ochre text-white';
+        statusText = `Tight Connection (${formatDuration(bufferMins)} before flight — aim for 2h+)`;
+      } else {
+        statusClass = 'bg-rose-50 border-rose-200 text-rose-900';
+        statusBadge = 'bg-crimson text-white';
+        statusText = bufferMins > 0
+          ? `Flight Too Early (Only ${formatDuration(bufferMins)} buffer — push flight later or switch to Marathon pace)`
+          : `Missed Flight (You arrive ${formatDuration(Math.abs(bufferMins))} after departure!)`;
+      }
+
+      document.getElementById('flight-feasibility-banner').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+          <span class="px-2.5 py-1 rounded-lg font-semibold text-xs ${statusBadge}">${statusText}</span>
+          <span class="text-stone-600">
+            Est. arrival at <strong>${activeAirport.code}</strong>: <span class="font-mono font-bold text-charcoal">${formatClock(airportArrivalMins)}</span>
+          </span>
+        </div>
+        <div class="text-xs text-stone-500">
+          Recommended: arrive at least <span class="font-mono font-semibold text-charcoal">2h 00m</span> before departure
+        </div>
+      `;
+    }
+
+    function renderAirportAdvisorAndKPIs(pattern, scheduleData) {
+      const { activeAirport, totalMuseumMins, totalTrainMins, totalRestMins, mandatoryBookings, totalMuseums, bookedCount } = scheduleData.metrics;
+
+      document.getElementById('airport-advisor-content').innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-2xl font-bold text-crimson">${activeAirport.code}</span>
+              <span class="font-serif text-lg font-bold text-charcoal">${activeAirport.name}</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${activeAirport.trainNote}</p>
+            <p class="text-xs text-sage font-medium mt-1.5">✓ ${activeAirport.whyBest}</p>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-warmborder flex flex-wrap items-center justify-between gap-2 no-print">
+          <span class="text-xs text-stone-500">Switch Departure Airport:</span>
+          <div class="flex gap-1.5">
+            <button onclick="setAltAirport(false)" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer ${
+              !state.useAltAirport ? 'bg-crimson text-white border-crimson' : 'bg-parchment text-stone-700 border-warmborder hover:border-stone-400'
+            }">${pattern.primaryAirport.code} (Primary)</button>
+            <button onclick="setAltAirport(true)" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer ${
+              state.useAltAirport ? 'bg-crimson text-white border-crimson' : 'bg-parchment text-stone-700 border-warmborder hover:border-stone-400'
+            }">${pattern.altAirport.code} (Alt)</button>
+          </div>
+        </div>
+      `;
+
+      // KPI Strip
+      const kpis = [
+        { label: 'Art & Museums', val: formatDuration(totalMuseumMins), color: 'text-ochre', bg: 'bg-amber-50/60 border-amber-200/70' },
+        { label: 'Rail Transit', val: formatDuration(totalTrainMins), color: 'text-indigoRail', bg: 'bg-indigo-50/60 border-indigo-200/70' },
+        { label: 'Rest & Dining', val: formatDuration(totalRestMins), color: 'text-sage', bg: 'bg-teal-50/60 border-teal-200/70' },
+        { label: 'Countries / Alerts', val: `${pattern.countries.length} Countries • ${mandatoryBookings} Urgent`, color: 'text-charcoal', bg: 'bg-white border-warmborder' }
+      ];
+
+      document.getElementById('kpi-strip').innerHTML = kpis.map(k => `
+        <div class="rounded-xl border p-3.5 ${k.bg}">
+          <div class="text-[11px] uppercase tracking-wider font-semibold text-stone-500">${k.label}</div>
+          <div class="font-mono text-base sm:text-lg font-bold mt-1 ${k.color}">${k.val}</div>
+        </div>
+      `).join('');
+
+      // Readiness bar
+      const pct = totalMuseums > 0 ? Math.round((bookedCount / totalMuseums) * 100) : 0;
+      document.getElementById('readiness-text').textContent = `${bookedCount} / ${totalMuseums} Planned`;
+      document.getElementById('readiness-bar').style.width = `${pct}%`;
+    }
+
+    function renderSVGMap(pattern, scheduleData) {
+      const pathsLayer = document.getElementById('map-paths-layer');
+      const nodesLayer = document.getElementById('map-nodes-layer');
+
+      // Determine active route cities (if Pattern 3 + CGN alt airport, omit Düsseldorf)
+      let route = [...pattern.routeCities];
+      if (pattern.id === 3 && state.useAltAirport) {
+        route = route.filter(c => c !== 'dusseldorf');
+      }
+
+      // Draw animated dashed rail lines between consecutive stops
+      let pathsHTML = '';
+      for (let i = 0; i < route.length - 1; i++) {
+        const a = CITY_COORDS[route[i]];
+        const b = CITY_COORDS[route[i + 1]];
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 - 12;
+        pathsHTML += `
+          <path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#3730A3" stroke-width="2.5" stroke-opacity="0.25" />
+          <path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#3730A3" stroke-width="2.5" class="rail-path-animated" />
+        `;
+      }
+      pathsLayer.innerHTML = pathsHTML;
+
+      const flyOutCityKey = scheduleData.metrics.activeAirport.cityKey;
+
+      // Draw all city nodes
+      let nodesHTML = '';
+      Object.entries(CITY_COORDS).forEach(([key, city]) => {
+        const stopIdx = route.indexOf(key);
+        const isActive = stopIdx !== -1;
+        const isArrival = key === 'eindhoven';
+        const isDeparture = key === flyOutCityKey;
+        const isSelected = state.selectedMapCity === key;
+
+        const r = isActive ? 11 : 5;
+        const fill = (isArrival || isDeparture) ? '#BE123C' : (isActive ? '#B45309' : '#D6CFC2');
+        const textColor = isActive ? '#1C1917' : '#A8A29E';
+        const labelOffset = key === 'thehague' ? -18 : (key === 'ghent' ? -18 : 24);
+
+        nodesHTML += `
+          <g onclick="handleMapCityClick('${key}')" class="cursor-pointer group">
+            ${isSelected ? `<circle cx="${city.x}" cy="${city.y}" r="${r + 7}" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="3 2" />` : ''}
+            <circle cx="${city.x}" cy="${city.y}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />
+            ${isActive ? `<text x="${city.x}" y="${city.y + 3.5}" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="monospace">${stopIdx + 1}</text>` : ''}
+            <text x="${city.x}" y="${city.y + labelOffset}" text-anchor="middle" fill="${textColor}" font-size="${isActive ? '11' : '9.5'}" font-weight="${isActive ? '700' : '500'}">${city.name}</text>
+            ${isArrival ? `<text x="${city.x}" y="${city.y - 16}" text-anchor="middle" fill="#BE123C" font-size="9" font-weight="700">✈ ARRIVE</text>` : ''}
+            ${isDeparture ? `<text x="${city.x}" y="${city.y - 16}" text-anchor="middle" fill="#BE123C" font-size="9" font-weight="700">✈ FLY OUT (${scheduleData.metrics.activeAirport.code})</text>` : ''}
+          </g>
+        `;
+      });
+      nodesLayer.innerHTML = nodesHTML;
+    }
+
+    function renderSchedule(pattern, scheduleData) {
+      // Category Filter Pills
+      const filters = [
+        { id: 'all', label: 'All Stops' },
+        { id: 'museum', label: 'Art & Museums' },
+        { id: 'rest', label: 'Rest & Food' },
+        { id: 'train', label: 'Trains & Airport' }
+      ];
+      document.getElementById('category-filters').innerHTML = filters.map(f => `
+        <button onclick="setCategoryFilter('${f.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+          state.categoryFilter === f.id
+            ? 'bg-charcoal text-parchment border-charcoal'
+            : 'bg-white text-stone-600 border-warmborder hover:border-stone-400'
+        }">${f.label}</button>
+      `).join('');
+
+      // Day Tabs
+      const dayTabs = [
+        { id: 'all', label: 'Full Weekend' },
+        { id: 'friday', label: 'Friday Night' },
+        { id: 'saturday', label: 'Saturday' },
+        { id: 'sunday', label: 'Sunday' }
+      ];
+      document.getElementById('day-tabs').innerHTML = dayTabs.map(d => `
+        <button onclick="setDayTab('${d.id}')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${
+          state.activeDayTab === d.id
+            ? 'bg-amber-100 text-ochre'
+            : 'text-stone-500 hover:text-charcoal hover:bg-stone-100'
+        }">${d.label}</button>
+      `).join('');
+
+      const dayMeta = {
+        friday: { title: 'Friday Night — Arrival & Rest', badge: 'Eindhoven Hub' },
+        saturday: { title: 'Saturday — Main Art Corridor', badge: `Starts ${formatClock(state.satStartMinutes)}` },
+        sunday: { title: 'Sunday — Final Masterpieces & Fly-Out', badge: `Airport by ${formatClock(scheduleData.metrics.airportArrivalMins)}` }
+      };
+
+      const daysToRender = state.activeDayTab === 'all' ? ['friday', 'saturday', 'sunday'] : [state.activeDayTab];
+
+      document.getElementById('timeline-container').innerHTML = daysToRender.map(dayKey => {
+        const items = scheduleData.days[dayKey].filter(item => {
+          if (state.categoryFilter === 'all') return true;
+          if (state.categoryFilter === 'train') return item.type === 'train' || item.type === 'airport';
+          return item.type === state.categoryFilter;
+        });
+
+        if (items.length === 0) return '';
+
+        return `
+          <div class="space-y-3 print-break-inside">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg font-bold text-charcoal">${dayMeta[dayKey].title}</h3>
+              <span class="text-xs font-mono text-stone-500 bg-white border border-warmborder px-2.5 py-0.5 rounded-full">${dayMeta[dayKey].badge}</span>
+            </div>
+            <div class="space-y-3">
+              ${items.map(item => renderTimelineCard(item)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTimelineCard(item) {
+      const styles = {
+        museum:  { border: 'border-l-4 border-l-ochre', badge: 'bg-amber-50 text-ochre border-amber-200', label: 'Art Museum' },
+        train:   { border: 'border-l-4 border-l-indigoRail', badge: 'bg-indigo-50 text-indigoRail border-indigo-200', label: 'Rail Transit' },
+        rest:    { border: 'border-l-4 border-l-sage', badge: 'bg-teal-50 text-sage border-teal-200', label: 'Rest & Dining' },
+        airport: { border: 'border-l-4 border-l-crimson', badge: 'bg-rose-50 text-crimson border-rose-200', label: 'Airport' }
+      }[item.type];
+
+      const isExpanded = state.expandedMuseums.has(item.id);
+      const isBooked = state.bookedMuseums.has(item.id);
+      const cityLabel = CITY_COORDS[item.city]?.name || item.city;
+
+      let urgencyClass = 'bg-stone-100 text-stone-700';
+      if (item.ticketUrgency === 'Mandatory Advance Booking') urgencyClass = 'bg-rose-100 text-crimson font-semibold';
+      else if (item.ticketUrgency === 'Recommended Online') urgencyClass = 'bg-amber-100 text-ochre font-semibold';
+
+      return `
+        <div id="card-${item.id}" data-city="${item.city}" class="bg-white border border-warmborder ${styles.border} rounded-xl p-4 shadow-sm transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="flex items-start gap-3">
+              <!-- Time Badge -->
+              <div class="shrink-0 text-center bg-parchment border border-warmborder rounded-lg px-2.5 py-1.5 min-w-[92px]">
+                <div class="font-mono text-xs font-bold text-charcoal">${formatClock(item.start)} – ${formatClock(item.end)}</div>
+                <div class="font-mono text-[10px] text-stone-500 mt-0.5">${formatDuration(item.duration)}</div>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border ${styles.badge}">${styles.label}</span>
+                  <span class="text-xs font-medium text-stone-500">• ${cityLabel}</span>
+                  ${item.ticketUrgency ? `<span class="text-[10px] px-2 py-0.5 rounded ${urgencyClass}">${item.ticketUrgency}</span>` : ''}
+                </div>
+                <h4 class="font-serif text-base font-bold text-charcoal">${item.title}</h4>
+                ${item.desc ? `<p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">${item.desc}</p>` : ''}
+              </div>
+            </div>
+
+            ${item.type === 'museum' ? `
+              <div class="flex items-center gap-2 shrink-0 sm:ml-2 mt-2 sm:mt-0 no-print">
+                <label class="flex items-center gap-1.5 text-xs font-medium text-stone-700 bg-parchment px-2.5 py-1.5 rounded-lg border border-warmborder cursor-pointer select-none">
+                  <input type="checkbox" ${isBooked ? 'checked' : ''} onchange="toggleBooked('${item.id}')" class="rounded accent-ochre cursor-pointer" />
+                  <span>Planned</span>
+                </label>
+                <button onclick="toggleExpand('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-warmborder hover:bg-stone-50 text-charcoal transition cursor-pointer">
+                  ${isExpanded ? 'Hide Details ▲' : 'Paintings & Tips ▼'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          ${item.type === 'museum' && isExpanded ? `
+            <div class="mt-3.5 pt-3.5 border-t border-warmborder bg-[#FCFBF8] -mx-4 -mb-4 px-4 py-3.5 rounded-b-xl space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-stone-700">Weekend Hours: <span class="font-mono font-normal text-stone-600">${item.openingHours}</span></span>
+              </div>
+              <p class="text-xs text-stone-700 bg-amber-50/70 border border-amber-200/70 rounded-lg p-2.5">
+                <strong class="text-ochre">Curator Tip:</strong> ${item.tips}
+              </p>
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Must-See Masterpieces Inside:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${item.masterpieces.map(m => `
+                    <div class="bg-white border border-warmborder rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-bold text-charcoal">${m.title}</div>
+                        <div class="text-[11px] text-stone-500">${m.artist}</div>
+                      </div>
+                      <span class="text-[10px] font-medium text-ochre bg-amber-50 px-2 py-0.5 rounded shrink-0">${m.era}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderMasterpiecesGallery(scheduleData) {
+      const works = [];
+      ['saturday', 'sunday'].forEach(dayKey => {
+        scheduleData.days[dayKey].forEach(item => {
+          if (item.type === 'museum' && item.masterpieces) {
+            item.masterpieces.forEach(m => {
+              works.push({
+                ...m,
+                museum: item.title,
+                city: CITY_COORDS[item.city]?.name || item.city,
+                when: `${dayKey === 'saturday' ? 'Sat' : 'Sun'} ${formatClock(item.start)}`
+              });
+            });
+          }
+        });
+      });
+
+      document.getElementById('masterpieces-count').textContent = `${works.length} Highlighted Works`;
+      document.getElementById('masterpieces-grid').innerHTML = works.map(w => `
+        <div class="bg-white border border-warmborder rounded-xl p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-ochre bg-amber-50 px-2 py-0.5 rounded">${w.era}</span>
+              <span class="text-[11px] font-mono text-stone-500">${w.when}</span>
+            </div>
+            <h4 class="font-serif text-base font-bold text-charcoal">${w.title}</h4>
+            <p class="text-xs font-medium text-stone-600 mt-0.5">${w.artist}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-warmborder text-xs text-stone-500 flex items-center justify-between">
+            <span class="truncate pr-2">${w.museum}</span>
+            <span class="font-semibold text-charcoal shrink-0">${w.city}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderComparisonTable() {
+      document.getElementById('comparison-table-body').innerHTML = Object.values(PATTERNS).map(p => {
+        const isCurrent = p.id === state.patternId;
+        return `
+          <tr class="${isCurrent ? 'bg-amber-50/40' : 'hover:bg-stone-50/60'}">
+            <td class="py-3.5 px-4 font-serif font-bold text-charcoal">${p.shortTitle}: ${p.title}</td>
+            <td class="py-3.5 px-4 text-xs text-stone-600">${p.countries.join(', ')}</td>
+            <td class="py-3.5 px-4">
+              <span class="font-mono text-xs font-bold text-crimson">${p.primaryAirport.code}</span>
+              <span class="text-xs text-stone-500"> (${p.primaryAirport.trainDuration}m train)</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-stone-700">${p.highlights}</td>
+            <td class="py-3.5 px-4 text-right no-print">
+              <button onclick="selectPattern(${p.id}); window.scrollTo({top: 0, behavior: 'smooth'});" class="px-3 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                isCurrent ? 'bg-ochre text-white border-ochre' : 'bg-white text-charcoal border-warmborder hover:border-stone-400'
+              }">${isCurrent ? 'Active' : 'Select'}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const pattern = PATTERNS[state.patternId];
+      const scheduleData = computeSchedule(pattern);
+
+      renderPatternCards();
+      renderControls(scheduleData);
+      renderAirportAdvisorAndKPIs(pattern, scheduleData);
+      renderSVGMap(pattern, scheduleData);
+      renderSchedule(pattern, scheduleData);
+      renderMasterpiecesGallery(scheduleData);
+      renderComparisonTable();
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+
+    function selectPattern(id) {
+      state.patternId = id;
+      state.useAltAirport = false;
+      state.selectedMapCity = null;
+      renderAll();
+    }
+
+    function setStartTime(mins) {
+      state.satStartMinutes = mins;
+      renderAll();
+    }
+
+    function setPace(pace) {
+      state.pace = pace;
+      renderAll();
+    }
+
+    function setAltAirport(useAlt) {
+      state.useAltAirport = useAlt;
+      renderAll();
+    }
+
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
+      renderAll();
+    }
+
+    function setDayTab(tab) {
+      state.activeDayTab = tab;
+      renderAll();
+    }
+
+    function toggleExpand(id) {
+      if (state.expandedMuseums.has(id)) state.expandedMuseums.delete(id);
+      else state.expandedMuseums.add(id);
+      renderAll();
+    }
+
+    function toggleBooked(id) {
+      if (state.bookedMuseums.has(id)) state.bookedMuseums.delete(id);
+      else state.bookedMuseums.add(id);
+      renderAll();
+    }
+
+    function handleMapCityClick(cityKey) {
+      state.selectedMapCity = cityKey;
+      const city = CITY_COORDS[cityKey];
+      const tooltip = document.getElementById('map-tooltip');
+      tooltip.innerHTML = `
+        <div>
+          <strong class="text-charcoal">${city.name} (${city.country}):</strong>
+          <span class="text-stone-600 ml-1">${city.blurb}</span>
+        </div>
+        <span class="text-ochre font-semibold shrink-0">Jumped to schedule ↓</span>
+      `;
+
+      // Ensure all days & categories are visible so target card is found
+      if (state.activeDayTab !== 'all' || state.categoryFilter !== 'all') {
+        state.activeDayTab = 'all';
+        state.categoryFilter = 'all';
+      }
+      renderAll();
+
+      // Scroll to first card matching this city
+      const targetCard = document.querySelector(`[data-city="${cityKey}"]`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.add('highlight-pulse');
+        setTimeout(() => targetCard.classList.remove('highlight-pulse'), 2400);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Flight Slider Listener
+    document.getElementById('flight-slider').addEventListener('input', (e) => {
+      state.flightMinutes = parseFloat(e.target.value) * 60;
+      renderAll();
+    });
+
+    // Copy Summary Button (uses document.execCommand('copy') for iFrame compatibility)
+    document.getElementById('btn-copy-summary').addEventListener('click', () => {
+      const pattern = PATTERNS[state.patternId];
+      const data = computeSchedule(pattern);
+      let text = `BENELUX & RHINE ART WEEKEND — ${pattern.title.toUpperCase()}\n`;
+      text += `Arrive: Eindhoven (EIN) | Fly Out: ${data.metrics.activeAirport.name} (${data.metrics.activeAirport.code})\n`;
+      text += `Pace: ${state.pace} | Return Flight: ${formatClock(state.flightMinutes)} (Airport Arrival: ${formatClock(data.metrics.airportArrivalMins)})\n\n`;
+
+      ['friday', 'saturday', 'sunday'].forEach(d => {
+        text += `--- ${d.toUpperCase()} ---\n`;
+        data.days[d].forEach(item => {
+          text += `${formatClock(item.start)}–${formatClock(item.end)} [${item.type.toUpperCase()}] ${item.title}\n`;
+        });
+        text += '\n';
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied customized itinerary to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically — use Print / PDF.');
+      }
+      document.body.removeChild(ta);
+    });
+
+    // Initial Render
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
